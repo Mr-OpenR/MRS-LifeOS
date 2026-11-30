@@ -1,0 +1,1 @@
+{"bomFormat":"CycloneDX","specVersion":"1.5","version":1,"metadata":{"component":{"type":"application","name":"mrs-lifeos","version":"1.0.0","licenses":[{"license":{"id":"MIT"}}]}},"components":[],"dependencies":[],"annotations":[]}
