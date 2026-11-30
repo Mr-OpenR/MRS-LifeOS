@@ -1,0 +1,9 @@
+# Deployment and portable operation
+
+Use Node 22+ on desktop. Environment variables: `MRS_HOST` (127.0.0.1 default), `MRS_PORT` (8787), `MRS_TOKEN` (random per process unless supplied), `MRS_DATA_DIR` (private-data directory default), `MRS_OLLAMA_PORT` (11434), `MRS_LLAMA_PORT` (8080). Set a long random token via secure shell environment for persistent server access; do not put it in repository. Windows PowerShell: `$env:MRS_PORT='8787'; node server.mjs`. macOS/Linux: `MRS_PORT=8787 node server.mjs`. Loopback URLs `localhost` and `127.0.0.1` use different browser storage, so use one consistently.
+
+## Home server/mobile access
+Keep server bound to loopback and run a trusted HTTPS reverse proxy on the same host, forwarding to http://127.0.0.1:8787. Use a valid certificate trusted by each device and an access control layer (VPN or private network authentication). Do not expose a token-only public HTTP endpoint. Exact certificate/proxy installation depends on your DNS and network; not bundled or configured. Serve at origin root, not a subfolder. Test `window.isSecureContext` and service worker support. Open the trusted HTTPS URL on Android/iOS, add to home screen if available. Initial caching requires connection. Offline records and print remain local; server AI and sync require connectivity.
+
+## Backup/migration
+1. Export encrypted vault from original device and keep two copies on separate storage. 2. Verify recovery in another profile. 3. Extract the new app version or move server; retain same browser origin if practical. 4. Open and restore when needed. 5. For manual snapshot sync set same server token on each device, push first source snapshot, pull on destination using source password. Export local changes before pulling. Stale pushes fail; no merging or overwriting remote without pulling. No sync process runs in background.

@@ -1,0 +1,8 @@
+# Architecture
+
+Browser PWA: HTML/CSS/ES modules, IndexedDB encrypted envelope, in-memory decrypted records, Web Crypto, service worker application shell, SVG tree, CSS charts, CSV and native print. No npm dependencies or build step. Server: Node HTTP, strict static file allowlist, same-origin API with bearer token, local Ollama or llama.cpp endpoint; atomic encrypted snapshot storage. The default binding is loopback. Browser origin (scheme/host/port) determines IndexedDB namespace.
+
+Data model: schema version 1, records keyed by module, settings, audit. Each row has id/title and module-specific flat fields. Relationships in account and tree modules use unique titles, with checks at record editing. Financial calculation uses integer minor units, current currency only. No automatic conversion, attachment storage or vector index. The local browser owns plaintext and encrypts each persisted snapshot. Optional sync is compare-and-swap via server revision. Model requests go only to loopback server APIs; no model can execute arbitrary commands. Context selection is explicit. Source code can be replaced without moving browser vault if origin unchanged; back up first. No migration beyond schema 1 implemented.
+
+## API
+`POST /api/chat` {engine: ollama|llama, model, messages:[{role,content}]} → {answer}. `POST /api/ocr` {image: base64, prompt: Text Recognition:|Table Recognition:|Formula Recognition:} → {answer}. `GET /api/vault` → {revision,envelope}; `PUT /api/vault` {revision,envelope} → {revision}. All require Authorization: Bearer <token>. Stale revision returns 409. API has 20 MB body limit. Node process can serve only one configured snapshot; no multi-user isolation. Endpoints are not cached by service worker.

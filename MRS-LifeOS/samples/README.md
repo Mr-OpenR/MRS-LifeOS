@@ -1,0 +1,2 @@
+# Synthetic sample data
+Import accounts.csv first into Accounts; then transactions.csv into Transactions. Import the other files into corresponding modules. Expected November 2026 SAR totals: income 5000, expense + interest 325, principal 200, cash surplus 4475, Demo bank 5375, Demo cash 200. Samples are fictional, not the owner's records. Imports append; avoid repeated imports. All modules can generate empty CSV templates from the interface.

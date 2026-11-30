@@ -1,0 +1,6 @@
+title,date,type,account,destination,amount,currency,category,notes
+Demo salary,2026-11-01,Income,Demo bank,,5000,SAR,Salary,Synthetic
+Demo groceries,2026-11-02,Expense,Demo bank,,300,SAR,Food,Synthetic
+Demo cash withdrawal,2026-11-03,Transfer,Demo bank,Demo cash,100,SAR,Transfer,Synthetic
+Demo interest,2026-11-04,Interest,Demo bank,,25,SAR,Finance,Synthetic
+Demo principal,2026-11-05,Debt principal,Demo bank,,200,SAR,Loan,Synthetic
